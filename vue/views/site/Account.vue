@@ -23,7 +23,11 @@
             <dt>Login</dt><dd>{{utils.timeAgo(user.last_login ? new Date(user.last_login).getTime() : null)}}</dd>
             <dt>Email</dt><dd>{{user.email}}</dd>
             <dt>Apikey</dt><dd class='apikey-row'>
-              <span v-if='user.apikey' class='apikey'>{{user.apikey}}</span>
+              <button v-if='user.apikey' type='button' class='apikey' @click='showApikey = !showApikey'
+                :title='showApikey ? "Hide API key" : "Show API key"'>
+                <span v-if='showApikey'>{{user.apikey}}</span>
+                <span v-else class='masked' aria-hidden='true'>{{'•'.repeat(user.apikey.length)}}</span>
+              </button>
               <span v-else class='dim'>None</span>
               <div v-if='!apikeyAuth' class='apikey-links'>
                 <a v-if='user.apikey' @click.prevent='copyApikey'>Copy</a>
@@ -53,6 +57,7 @@
   const {globalvars} = inject('globalvars')
   const {notify} = inject('notify')
   const confirmRegenerate = ref(false)              // True when asking to confirm regenerating the api key
+  const showApikey = ref(false)
   const apikeyAuth = computed(() => Boolean(globalvars.value?.apikey_auth))  // Signed in with an api key
   const emit = defineEmits(['close'])
   const email = ref('')
@@ -62,7 +67,11 @@
     visible: {type:Boolean, required:true},
   })
 
-  // Watch Visible
+  // Hide the key when the panel closes or the key changes
+  watch([() => props.visible, () => user.value?.apikey], function() {
+    showApikey.value = false
+  })
+
   // Focus the email input when the login form is opened
   watch(() => props.visible, async function(visible) {
     if (!visible || user.value) { return }
@@ -115,6 +124,7 @@
   #account {
     display: flex;
     flex-direction: row;
+    .content { padding: 20px 0 20px 20px; }
     .content > * {
       width: 350px;
       padding: 0px 20px 0px 0px;
@@ -131,10 +141,7 @@
       background-image: url('/static/img/backgrounds/ai-2025-mtnfield.png');
       background-position: center center;
       background-size: cover;
-      border-bottom-right-radius: 8px;
-      border-top-right-radius: 8px;
       height: 400px;
-      margin: -20px -20px -20px 0px;
       width: 400px;
     }
     a { display: inline-block; }
@@ -142,13 +149,25 @@
     /* The global dd style hides x overflow, which turns y overflow into a scrollbar that
      * flashes while the Copy link's bounce animation pokes out. The key wraps, so allow it. */
     .apikey-row { overflow: visible; }
-    .apikey { font-family: var(--fontfamily-code); font-size: 12px; word-break: break-all; }
+    .apikey {
+      background: none;
+      color: inherit;
+      font-family: var(--fontfamily-code);
+      font-size: 12px;
+      padding: 0;
+      text-align: left;
+      text-decoration: none;
+      word-break: break-all;
+      &:focus-visible { outline: 1px solid var(--accent); }
+      .masked { display: inline-block; filter: blur(3px); }
+    }
     .apikey-links { display: flex; font-size: 10px; gap: 10px; }
     .apikey-note { font-size: 12px; margin-top: 20px; }
   }
   #account-modal .modal-wrap {
+    background: transparent;
     min-height: 340px !important;
-    .modal-content { overflow: hidden; }
+    .modal-content { padding: 0; }
   }
 </style>
 
