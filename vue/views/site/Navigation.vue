@@ -1,16 +1,19 @@
 <template>
   <div id='navigation' class='darkbg'>
-    <Logo @dblclick='showAccount=true'/>
+    <Logo/>
     <Account :visible='showAccount' @close='showAccount=false'/>
     <div class='sitelinks'>
-      <div class='home'><router-link to='/#splash'>Projects</router-link></div>
+      <div class='home'><router-link to='/#splash'>Home</router-link></div>
+      <div class='projects'><router-link to='/#projects'>Projects</router-link></div>
       <div class='notes'><router-link to='/notes'>Notes</router-link></div>
-      <div class='budget' v-if='user?.id'><router-link to='/budget'>Budget</router-link></div>
-      <div class='stocks' v-if='user?.id'><router-link to='/stocks'>Stocks</router-link></div>
-      <div class='account' v-if='user?.id'><a href='#' @click.prevent @click='showAccount=true'>{{user.first_name}}</a></div>
-      <div class='apidoc' v-if='user?.id'><a href='/apidoc'>API</a></div>
+      <template v-if='user?.id'>
+        <div class='budget'><router-link to='/budget'>Budget</router-link></div>
+        <div class='stocks'><router-link to='/stocks'>Stocks</router-link></div>
+        <div class='apidoc'><a href='/apidoc'>API</a></div>
+      </template>
+      <div class='account'><a href='#' @click.prevent='showAccount=true'>Profile</a></div>
     </div>
-    <ProjectList/>
+    <ProjectList v-if='$route.name == "project"'/>
   </div>
 </template>
 
@@ -67,15 +70,31 @@
       position: fixed;
       width: var(--navwidth);
       z-index: 10;
-      /* Links sit side by side, wrapping when logged in adds more of them */
       .sitelinks {
+        flex-direction: column;
+        gap: 15px;
+        justify-content: flex-start;
+        margin: 250px 0 20px 66px;
+        overflow-y: auto;
+        width: auto;
+        a:before {
+          bottom: 50%;
+          left: calc(100% + 10px);
+        }
+        a:hover:before { width: 35px; }
+      }
+      /* Keep the links compact above the project list on project pages. */
+      &:has(#projectlist) .sitelinks {
         column-gap: 28px;
+        flex-direction: row;
         flex-shrink: 0;
         flex-wrap: wrap;
         justify-content: center;
         margin: 212px 18px 34px 18px;
+        overflow: visible;
         row-gap: 12px;
-        width: auto;
+        a:before { bottom: -4px; left: 0; }
+        a:hover:before { width: 100%; }
       }
     }
     #content {
@@ -94,14 +113,13 @@
       position: fixed;
       width: 100vw;
       z-index: 10;
-      #projectlist { display: none; }
       .sitelinks {
         width: calc(100vw - 320px - 20px);
         margin-left: 320px;
         justify-content: flex-start;
-        & > div { padding-right: 70px; }
-        div.account { margin-left:auto; }
-        div.account, div.api, div.apidoc {
+        gap: clamp(12px, 6vw - 40px, 70px);
+        div.account {
+          margin-left: auto;
           padding-right: 30px;
           a:hover:before { display: none; }
         }

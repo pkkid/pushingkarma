@@ -1,8 +1,8 @@
 <template>
-  <div id='logo'>
-    <div class='logoimg' src='/static/img/pk.svg'/>
+  <router-link id='logo' to='/' aria-label='PushingKarma home'>
+    <div class='logoimg'/>
     <div class='logotxt'>PushingKarma</div>
-  </div>
+  </router-link>
 </template>
 
 <style>
@@ -10,6 +10,12 @@
     --bounce: cubic-bezier(.47,1.64,.41,.8);
   }
   #logo {
+    border: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 180px;
     .logoimg {
       aspect-ratio: 1.4;
       background-color: var(--darkbg-fg1);
@@ -48,6 +54,7 @@
 
   /* Top Navigation */
   body.topnav {
+    #logo { height: var(--navheight); }
     #logo .logoimg {
       width: 61px;
       left: 20px;
