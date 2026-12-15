@@ -3,8 +3,7 @@
 // commit history) are merged in by the useProjects composable from the database,
 // which the hourly update_projects command keeps current. When adding a project, also
 // add its repo to PROJECTS_GITHUB_REPOS in pk/settings.py so the sync picks it up.
-// Each project's icon and color live in the database (GithubRepo.icon and color) so
-// the sidebar and home page always show the same icon.
+// Homepage icons and colors come from GithubRepo.icon and color in the database.
 //   slug: Url of the project page (/projects/<slug>)
 //   name, repo, tagline: Display name, GitHub owner/repo and a one line description
 //   section: 'recent' or 'small' to list the project on the home page

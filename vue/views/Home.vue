@@ -378,34 +378,6 @@
     }
   }
 
-  /* On phones the fixed 300px sidebar would cover most of the panorama.
-     Keep the same navigation links in a single row above this page. */
-  @media screen and (max-width: 800px) {
-    body.leftnav:has(#home > #splash) {
-      --navwidth: 0px;
-      #navigation {
-        position: relative;
-        height: 60px;
-        width: 100%;
-        #logo { width: 64px; height: 60px; }
-        #logo .logoimg { width: 44px; top: 14px; left: 12px; }
-        #logo .logotxt { display: none; }
-        .sitelinks {
-          flex-direction: row;
-          gap: clamp(12px, 4vw, 28px);
-          margin: 0 14px 0 70px;
-          align-items: center;
-          height: 60px;
-          overflow-x: auto;
-          font-size: clamp(10px, 2.8vw, 13px);
-          a:before { display: none; }
-        }
-      }
-      #footer { padding-left: 0; }
-      #footer .harbormap { top: 0; clip-path: none; }
-    }
-  }
-
   /* Splash Animations */
   @keyframes splash-mist {
     from { transform: translateX(-6%); }

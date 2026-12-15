@@ -8,12 +8,11 @@
 
   const props = defineProps({
     project: {type:Object, required:true},  // Project with its GitHub stats from useProjects
-    colored: {type:Boolean, default:true},  // Use the project color (false inherits the text color)
   })
   const FALLBACK = 'mdi-source-repository'  // Icon for projects without one set in the database
   const icon = computed(() => props.project.github?.icon)
   const isSvg = computed(() => icon.value?.trim().startsWith('<svg'))
-  const style = computed(() => props.colored && props.project.github?.color ? {color:props.project.github.color} : {})
+  const style = computed(() => ({color:props.project.github?.color}))
 </script>
 
 <style>

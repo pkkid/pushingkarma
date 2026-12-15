@@ -13,13 +13,11 @@
       </template>
       <div class='account'><a href='#' @click.prevent='showAccount=true'>Profile</a></div>
     </div>
-    <ProjectList v-if='$route.name == "project"'/>
   </div>
 </template>
 
 <script setup>
   import {inject, ref} from 'vue'
-  import {ProjectList} from '@/views/projects'
   import {Account, Logo} from '@/views/site'
 
   const {user} = inject('user')
@@ -83,22 +81,36 @@
         }
         a:hover:before { width: 35px; }
       }
-      /* Keep the links compact above the project list on project pages. */
-      &:has(#projectlist) .sitelinks {
-        column-gap: 28px;
-        flex-direction: row;
-        flex-shrink: 0;
-        flex-wrap: wrap;
-        justify-content: center;
-        margin: 212px 18px 34px 18px;
-        overflow: visible;
-        row-gap: 12px;
-        a:before { bottom: -4px; left: 0; }
-        a:hover:before { width: 100%; }
-      }
     }
     #content {
       padding-left: var(--navwidth);
+    }
+  }
+
+  /* Keep the home and project menus above the content on narrow screens. */
+  @media screen and (max-width: 800px) {
+    body.leftnav:has(#content > :is(#home, #project)) {
+      --navwidth: 0px;
+      #navigation {
+        position: relative;
+        height: 60px;
+        width: 100%;
+        #logo { width: 64px; height: 60px; }
+        #logo .logoimg { width: 44px; top: 14px; left: 12px; }
+        #logo .logotxt { display: none; }
+        .sitelinks {
+          flex-direction: row;
+          gap: clamp(12px, 4vw, 28px);
+          margin: 0 14px 0 70px;
+          align-items: center;
+          height: 60px;
+          overflow-x: auto;
+          font-size: clamp(10px, 2.8vw, 13px);
+          a:before { display: none; }
+        }
+      }
+      #footer { padding-left: 0; }
+      #footer .harbormap { top: 0; clip-path: none; }
     }
   }
 
