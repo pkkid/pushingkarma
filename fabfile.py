@@ -112,7 +112,7 @@ def rsync_to_remote(conn):
     conn.step(f'Rsyncing Project to {REMOTEDIR}')
     excludes = [
         '__pycache__', '*/.git/', '*/.venv/', '*/.vscode/',
-        '*/node_modules/', '*/_logs/', '*/_static/',
+        '*/node_modules/', '*/_logs/', '*/_static/', '*/artifacts/', '*/scratchpad/',
         '*/static/notes/', '*.bak', '*.sqlite3*', '.env', '.env.*']
     conn.rsync(LOCALDIR, '~', excludes=excludes)
 

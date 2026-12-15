@@ -30,7 +30,8 @@
       <div class='recentlist'>
         <router-link v-for='project in recent' :key='project.slug' :to='`/projects/${project.slug}`' class='recent'>
           <div class='banner'>
-            <div class='bgimg' :class='{placeholder:!project.banner}' :style='bannerStyle(project)'/>
+            <div v-if='project.artwork' class='bgimg artwork' :style='{backgroundImage:`url(/static/img/projects/${project.artwork})`}'/>
+            <div v-else class='bgimg' :class='{placeholder:!project.banner}' :style='bannerStyle(project)'/>
             <div class='title'>{{project.name}}</div>
           </div>
           <div class='details'>
@@ -320,8 +321,9 @@
         &:hover { box-shadow:0 20px 40px #28282824; transform:translateY(-5px); }
         .banner {
           align-items: flex-end;
+          aspect-ratio: 2 / 1;
           display: flex;
-          height: 120px;
+          min-height: 120px;
           padding: 12px 16px;
           position: relative;
         }
@@ -329,6 +331,8 @@
           background-color: #282828;
           background-position: center;
           background-size: cover;
+          &.artwork { background-position: right center; }
+          &.artwork::after { background: linear-gradient(0deg, #1d2021ed, #1d202180 30%, transparent 68%); }
           position: absolute;
           top:0px; left:0px; right:0px; bottom:0px;
           &::after {

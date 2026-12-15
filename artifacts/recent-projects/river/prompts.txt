@@ -1,0 +1,62 @@
+Recent Projects · built-in image generation
+
+Original style notes from the Stillwater project
+../../panorama/prompts.md
+
+
+stillwater
+
+Reference 1 is stillwater-reference.png from the original Stillwater stills/01-scroll.png. Reference 2 for Vowelit is ../gruvbox/vowelit-owl-ears.png.
+
+Shared prompt
+
+Use case: stylized-concept. New original wide 2:1 full bleed landscape artwork for a small project cover, using the exact art direction of the attached Stillwater study. Image 1 is the atmosphere, technique and LOCATION reference. Match the attached painting like another shot of the same river on the same morning. A quiet observational 35mm documentary photograph from the Ping River near Tak, inland northwestern Thailand, translated into exquisitely subtle gouache background art for a Studio Ghibli film. Keep the lifelike photographic geometry, scale, asymmetry, dense honest detail, grime, texture and complex natural shadows. Cool diffuse overcast daylight, soft backlight from the right. Cool grey-teal and deep desaturated forest shadows, touches of worn indigo and faded ochre. Airy blue-grey hills, pale pearl sky. Tiny warm bare bulbs, reflections in water, hand-painted textures on ordinary surfaces. No vibrant colors, outlines, hyperrealism, 3D, clay, toy-like proportions, formulaic anime cartoon effects or golden-hour rays. No people or recognizable film characters, no temples, no fantasy architecture, no frame, no collage, no branding, no text except as explicitly specified.
+Recompose as an intimate foreground close-up of a single project object at the river. Give the focal subject a confident readable silhouette and a luminous midtone value, because this illustration will be viewed at 220x120px and a dark gradient will cover the bottom third later. Keep the most important details in the central 78% width between 10% and 65% down. Leave the bottom left in quiet dark tones without important elements.
+
+stillwater/dalica.png
+
+Look just over the edge of a narrow moving river boat. In the immediate foreground a worn ivory-paged landscape-format photograph album rests open on a dark teak seat. It fills about three quarters of the composition, angled and tipped toward us. Left page: two white-bordered little photographic prints held in triangular corners. Right page: one blue picture of the distant stilt noodle shop in reference 1. A single huge Salvador Dalí style melting pocket watch drapes OVER THE TOP of the right-hand page, a soft fluid folded form with pale blue dial and tarnished brass rim, thin dark time markers and two hands rippling down across the right page. Make the drooping clock bold and iconic. No extra clocks or other magical elements. Beyond the album a soft glimpse of blue river, lily pads and the same small wooden awning boat in the distance. A candid memory. No words.
+
+stillwater/python-plexapi.png
+
+On the weathered balcony of the riverside cafe, an old handmade portable computer, blue-grey with brass and dark wood trim, opens on a table toward us, framed to the left by a steaming enamel mug and to the right by a glimpse of the calm river and sampan. Low straight-on camera, beautiful industrial design, rain marks, a sliver of worn keys at bottom. Its wide flat ink-black screen nearly fills the width, positioned slightly above center, a tiny amber play triangle on the lower bezel. The focus MUST be a perfectly readable short snippet of real Python in oversized cream and pale amber monospace on the dark screen, exactly as follows (TWO clean lines and no other text):
+for item in plex.sessions():
+    print(item.title)
+The first line should fill the entire width of the display and the second is indented. No quotes, no extra characters or icons. All code in upper half of composition.
+
+stillwater/claude-aitools.png
+
+At the Thai boat repair shed looking across a bench toward the old noodle shop in the reference, a single substantial portable, weathered burnt-orange painted metal task console with a leather carry handle sits on a weathered blue plank. On the left a few loose lengths of braided cord, brass fasteners. Emphasize big simple geometry. The console takes up 60 percent of the full picture width at center-right, with a large single clean dark glass display. In that display a pale terminal chevron and underscore >_ with two stacked horizontal segmented LED meters in sage green and amber on the left; on the right three clearly legible square checkboxes, the first two checked with mint ticks and the last box empty. No other text. A small brass knob and vents. Behind it a distant glimpse of the reference long-tail wooden boat with tan canopy, quietly drifting past. Warm orange case is the single color accent in the blue-grey misty day.
+
+stillwater/vowelit.png
+
+Image 2 is only for the identity of the user's own owl mascot. Interpret the mascot as a tiny, lively and endearing Thai scops owl, hand-painted with natural feather details, distinctive pointed ear tufts, tilted head, two very large golden yellow eyes, little ochre beak, grey-brown plumage and a few cream diamond markings on the chest. Capture a curious gaze, expressive and appealing. On the RIGHT, large close-up in three quarter view: the owl is perched on a low mossy branch at the very edge of the river. Both ears have ample space above, face centered 67% across and 36% down. On the branch just to the left of its face sit three small ivory square wooden game tiles each with a single dark capital letter, large and legible, V O W in that order. No other letters. A few droplets on a leaf. Through the foliage on the left, the actual distant noodle shop with its warm lamps, the sampan and its reflection. Cool light of misty morning, quiet and entrancing.
+
+
+sunlit
+
+Reference 1 is river-reference.png captured from the homepage. Reference 2 for Vowelit is ../gruvbox/vowelit-owl-ears.png.
+
+Shared prompt
+
+Use case: stylized-concept. One full-bleed extra wide 2:1 landscape painting. Create one entirely original, intimately framed close-up from the same riverside village as the first reference image, matching its atmosphere, painterly detail and palette. Studio Ghibli art style, traditional hand-painted Japanese animation background gouache on illustration board with delicate warm hand-inked contours, softly cel-shaded focal object, subtle dry brush textures. Poetic and believable everyday magic. Cool reflected teal water, moss and bamboo greens, airy layers of distant blue mountains and aged timber, with a little warm honey-gold light on the subject. Make it unmistakably flat hand-drawn 2D artwork, no 3D or clay or photography. Use ONLY the painting in the reference, ignore the thin frame around it. Brand new camera angle and subject. No borders, no page UI, no captions, no branding, no people or existing movie characters.
+This painting must work as a tiny header at 220 x 120 pixels, so compose a single very large, immediately identifiable focal shape in the upper center or upper right. Use beautiful broad value shapes and separation of the silhouette against the soft landscape. Keep the vital elements between 10% and 90% horizontally, within the TOP 68% vertically. The lower left quarter must stay quiet and shadowed for the website to overlay a title later.
+
+sunlit/dalica.png
+
+The photographer's album at daybreak. Looking down at a sunlit wooden jetty above jade water fringed with lotus leaves, an open, thick, well-loved photo album fills most of the frame. Chunky ivory pages with black triangular photo corners, three distinct white-bordered miniature landscape photos of the very same river, sampan, and mountains, with a red cloth bookmark. Surreal Dalí visual pun: a LARGE soft antique gold pocket watch with an ivory face and dark hands has impossibly melted and drapes like silk over the upper edge of the photo on the RIGHT page, cascading into the water INSIDE the photograph. This clock must have a conspicuous distorted drooping silhouette. Album and clock must be legible at a glance. Dappled morning light through leaves, glints on the rippling teal water at upper left. No text, no writing. The feeling of keeping time and memories in the same place.
+
+sunlit/python-plexapi.png
+
+The programmer's nook aboard a wooden houseboat. Close-up of an old portable laptop with a pale sage enamel bezel, open to a black ink-blue screen on a wooden desk in an open boat, with just a slim strip of the sunlit river, bamboo and distant shore over the top and on the sides. Tight front-facing view, an edge of old keyboard below in deep shade. A tiny golden right-facing play triangle sticker on the bezel. The huge nearly horizontal dark screen spans nearly the whole frame width. The screen is the focus. Draw EXACTLY these two lines of very large, clear, sharp monospaced Python in warm pale yellow, mint green and apricot, entirely in the upper middle of the painting, indented on the second line:
+for item in plex.sessions():
+    print(item.title)
+Do not add any other letters, numbers, syntax, menus, or text. The code must be accurate, properly spaced, unobscured and large enough to read when the painting is very small. Quiet soft daylight on worn enamel, touches of golden reflected sunlight, wistful hand-painted anime technology.
+
+sunlit/claude-aitools.png
+
+The river boat builder's clever task machine. At sunset on the wooden rail of the open-air repair workshop in the reference, a charming retro-futuristic orange enamel instrument with brass screws, rounded corners, a side knob, and one dark charcoal inset display, hand-drawn with the affectionate mechanical detail of a classic Ghibli invention. Three-quarter view, slightly from above. A bit of coiled cord. The WHOLE instrument fills two thirds of the picture width slightly to the right. Its simple, glowing, high contrast instrument face clearly shows a big cream terminal prompt ">_" at upper left, two chunky segmented horizontal usage bars in mint and amber beneath it. On the right a tidy vertical list of three square checkboxes with two bold mint checks and an empty box beside short ivory lines. No other writing. This is a compact orange console, no laptop, no keyboard. Through the open side of the boat shed to the left we see a wooden skiff and the soft hazy blue-green river catching late afternoon light. Strong silhouette of foreground device against the river. Amber sun, little dust motes, warm inviting sense of an ingenious device in use.
+
+sunlit/vowelit.png
+
+Twilight at the bend of the river. Image 2 is for mascot identity ONLY. Completely redraw its tufted owl as a charming 2D hand-inked, cel-painted original anime bird with soft feather details, naturally perched on a leafy branch in the foreground at the right of the painting. Preserve its tilted head, two pointed ear tufts, huge bright golden iris circles around black pupils, tiny orange beak, charcoal-brown plumage with cream diamond-shaped chest markings and little yellow feet. Big, friendly and curious. Owl fills 78% of frame height, both ear tips safely inside image, eyes above center. Three ivory square wooden playing tiles caught in a breeze between the crescent moon and the owl, floating like fluttering leaves. Each tile has ONE large legible dark capital: V, O, W in that order from left to right. No other writing. Behind, a dreamy indigo and deep teal river, a sliver of cream moon in the pale blue twilight sky on the left, fireflies, bamboo foliage and the soft warm lantern reflections of a distant riverside workshop. Soft golden rim light on the owl. Light, whimsical and wistful. Absolutely no clay texture, all painted by hand in the world of image 1.

@@ -1,0 +1,24 @@
+Recent Projects · Built-in image generation
+
+Shared direction
+
+Use case: stylized-concept
+Asset type: standalone full-bleed 2:1 wide landscape background illustration for a tiny portfolio project card. Generate only the art, without the card or title.
+Art direction: a beautifully crafted real miniature desktop object in a tactile stop-motion design world. Chunky simple forms made of matte painted wood, softly rounded machined edges, small paper details, restrained fine grain, warm directional light from upper left, natural soft contact shadows cast lower right. A contemporary design studio still life, charming and crisp with rich midtones. Seamless solid-color tabletop continuing to all four edges. Camera at slightly elevated three-quarter angle looking down.
+Framing: use the width, landscape 2:1 format. Stage the single main grouping centered a little RIGHT of center and slightly HIGH, around 58% across, 42% down. Strong bold silhouette legible when reduced to 240x120 pixels. Fill about two thirds of the width. Leave the lower left mostly quiet shadow and tabletop for a title that will be added separately. Keep the focal detail near mid-height safe for a wide center crop. No borders, labels, logos, captions, watermark, people, hands, scenery around the tabletop or extraneous props.
+
+dalica.png
+
+Subject: A physical miniature golden saffron manila folder, distinctive tab at upper left, standing slightly open, organizing a fan of three large white-bordered square photographic prints, their pictures MOSTLY visible above the LOW front lip. One striking alpine snapshot of a snowy mountain reflected in a turquoise lake is front and center; behind it glimpse a coral sunset with a silhouetted palm tree and a close-up of a yellow flower. A small embossed camera outline centered on the front of the folder. Deep petrol-teal tabletop. The prints should look like real analog photographs. No letters or words.
+
+vowelit.png
+
+Subject: A playful letter swipe word game. A tight regular grid of chunky softly rounded square ivory ceramic letter tiles, with large dark navy sans-serif capital letters, one per tile. View nearly overhead, slight diagonal tilt, on a rich indigo periwinkle tabletop. Exactly four columns and three rows. Top row reads "M A T E", middle row reads "P L A Y", bottom row reads "S O N G". ALL FOUR middle-row tiles P L A Y are bright golden apricot selected tiles with a thin continuous yellow connection between their side edges to show a swipe. Other tiles ivory. The highlighted word PLAY is the hero. No points, no digits, no additional lettering, no UI or phone, no ornaments. The bottom row can fade into shadow.
+
+claude-aitools.png
+
+Subject: A single miniature physical terminal dashboard for developer tools, like a delightful little hardware console. Landscape, chunky terracotta-orange rounded rectangular enclosure, resting upright with a slight lean and a slight horizontal turn, large dark charcoal inset screen. On the screen at upper left a bold buttery cream terminal prompt symbol ">_" with a block cursor, below it two slim horizontal segmented usage meters partly filled in mint and amber with remaining segments dim. At right a column of three square checkboxes, two with bright mint checkmarks and one empty, with short cream horizontal strokes beside them like a task list. Graphic, bold, luminous and ultra minimal, no other text, numbers or lettering, no keyboard or extra devices. Warm muted brick red tabletop with soft pools of light.
+
+python-plexapi.png
+
+Subject: a miniature personal home media server with two dark midnight-blue stacked drive bays with tiny mint status lights at left, and a fan of three upright miniature illustrated cinema poster cards emerging from behind its right side, as a single composition. A prominent large raised golden amber right-facing triangular play button on the frontmost poster, which has dramatic deep blue space art with a ringed planet. Other two poster images just visible behind are a warm orange desert with two suns and a green pine forest. A single short amber cable arcs along the tabletop into the server. Strong striking gold and midnight blues on a muted blue slate tabletop. No words, no letters, no labels or logos, no film titles or text anywhere.

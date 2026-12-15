@@ -1,8 +1,8 @@
 <template>
   <div id='project' class='lightbg' v-if='project' :key='project.slug'>
     <!-- Banner header with name, GitHub stats and links -->
-    <header class='banner'>
-      <div class='bgimg' :class='{placeholder:!project.banner}' :style='bannerStyle(project)'/>
+    <header class='banner' :class='{illustrated:project.artwork}'>
+      <div class='bgimg' :class='{placeholder:!project.banner && !project.artwork}' :style='bannerStyle(project)'/>
       <div class='shade'/>
       <div class='credit' v-if='project.banner && describe(project.banner)'>{{describe(project.banner)}}</div>
       <div class='inner'>
@@ -142,6 +142,7 @@
 <style>
   #project {
     background-color: var(--bgcolor);
+    container-type: inline-size;
     /* Banner header */
     .banner {
       align-items: flex-end;
@@ -238,6 +239,42 @@
         &.primary { background-color:#fe8019; border-color:#fe8019; color:#1d2021; }
       }
       .btn:hover { transform:translateY(-2px); }
+    }
+
+    /* The painted subject sits to the right of the title and links. */
+    .banner.illustrated {
+      align-items: center;
+      background-color: #1d2021;
+      height: auto;
+      min-height: clamp(360px, 30cqw, 600px);
+      .bgimg { background-position: 55% 10%; }
+      .shade { background: linear-gradient(90deg, #10191ed9, #10191e80 36%, transparent 60%); }
+      .inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+        padding: 32px 0 32px clamp(24px, 5cqw, 64px);
+        width: min(46%, 700px);
+      }
+      .title { flex: none; }
+      h1 { font-size: clamp(38px, 4cqw, 50px); }
+      .tagline { max-width: 37cqw; }
+      .actions { flex-direction: row; flex-wrap: wrap; }
+      /* Keep the entire 3:1 painting visible when the text needs more height. */
+      @container (800px < width < 1080px) {
+        .bgimg {
+          height: calc(100cqw / 3);
+          mask-image: linear-gradient(black 75%, transparent);
+        }
+      }
+      @container (max-width: 800px) {
+        --art-height: min(50cqw, 300px);
+        .bgimg, .shade { height: var(--art-height); }
+        .bgimg { background-position: right center; }
+        .shade { background: linear-gradient(transparent 43%, #1d2021); }
+        .inner { padding: calc(var(--art-height) - 36px) 24px 28px; width: 100%; }
+        .tagline { max-width: 640px; }
+      }
     }
 
     /* Writeup and side panel */

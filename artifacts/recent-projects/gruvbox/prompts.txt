@@ -1,0 +1,46 @@
+Recent Projects · Gruvbox claymation · built-in image generation
+
+Style reference for all images was the original Claude AITools card. Vowelit also used the game’s own dark mode home and play screens.
+
+Use case: stylized-concept
+A new standalone 2:1 ultra-wide landscape project banner illustration. Use reference image 1 ONLY for the handmade miniature claymation style, rounded edges, tangible detail, warm studio light and soft contact shadows. Change the subject completely as described below. Build everything by hand from matte modeling clay, with subtle tool marks, slight irregularities, softly beveled edges, restrained fingerprint detail. Rich tactile stop-motion still, dimensional, sculpted, beautifully lit. Strictly the Gruvbox palette: warm charcoal #282828 #3c3836, soft ivory #fbf1c7, muted teal #458588, golden yellow #fabd2f, olive #98971a, warm orange #fe8019. Large bold shapes and a clear silhouette that read at only 220 by 120 pixels. Fill the width. Compose slightly right of center, use upper two thirds for all critical details. Leave the lower LEFT quiet, for a title to be overlaid separately. No card frame, no drop-in website title, no watermarks. No props unless specified.
+
+dalica.png
+
+Dalí meets a photo album. On a seamless muted petrol teal clay tabletop, an unmistakable OPEN, dark leather-bound thick vintage photo album with cream pages and a few mounted white-bordered square landscape photos held by black triangular corners. A surreal whimsical pop-up diorama rises from its right page: a large, unmistakable SOFT MELTING POCKET WATCH with pale cream face, golden rim, dark clock hands and simple dark hour ticks drooping in a long fluid fold over the top of an upright landscape photograph and spilling out onto the page. One miniature bare crooked branch, distant ochre cliffs and an apricot sun in a teal sky emerge from that same picture. The album's left page has two clearly separated small framed vacation photos. Strong original surrealist composition with dreamlike long shadows in the spirit of Salvador Dalí. The melting clock is prominent in the upper right and the open photo album is clearly readable in the center. Shoot from slightly above so we see both pages. Large, simple, iconic forms. No folder, no person or mustache, no written words or numbers.
+
+python-plexapi.png
+
+A close-up of real Python source code sculpted by hand in raised, colorful, monospaced CLAY LETTERING sitting on a single wide dark charcoal editor slab. The code IS the subject and must be remarkably sharp and fully legible. It should span nearly the full width of the banner in the upper half. Two lines only EXACTLY as printed, left-aligned with indentation, perfect spelling, punctuation and spaces:
+for item in plex.sessions():
+    print(item.title)
+Syntax highlight the keywords for and in in coral-orange, the variable item and punctuation in cream, plex in soft aqua, sessions in golden yellow, print olive, title ivory. Three tiny muted red, yellow, green round window dots at upper left. A subtle small raised Plex-like golden right-facing single chevron on the lower right corner of the broad slab. Slate petrol blue clay background. The dark editor panel nearly fills the image, shot from almost directly overhead with a tiny playful tilt, almost horizontal code for legibility. No hardware, keyboard, monitor, media posters, buttons or other props, no additional text, no line numbers, no quotes. The second line must be indented. Generous quiet dark space in the lower left.
+
+Use case: precise-object-edit. Preserve the exact artwork, spelling, two lines, colors and style. Zoom out a little so that the dark editor slab occupies 84 percent of the full image width, with EIGHT percent quiet background on BOTH sides. Tilt the panel clockwise by about 3 degrees to give a playful, dimensional composition. Center the slab about 42 percent down from top, leaving a quiet space at bottom. Make the background a slaty blue-grey Gruvbox #46616B, preserving the matte clay texture. The entire code must stay fully visible with generous left and right margins in the 2:1 wide image. Preserve exact raised clay monospaced text:
+for item in plex.sessions():
+    print(item.title)
+Keep the three top-left dots, golden chevron and the soft clay animation look. No new text.
+
+vowelit-owl.png
+
+Reference 2 is a screenshot of the user's own game. Use ONLY the little owl on a branch near the upper left of reference 2 as the character design. Rebuild it large in real hand-molded clay, faithfully matching that owl's design: one smooth rounded egg shape in warm dark grey clay with NO ears, two HUGE bright golden-yellow disc eyes, dark round pupils with white glints, tiny orange triangle beak, warm taupe folded wings, a few tiny cream diamond feather marks on its tummy, tiny yellow feet. Give the bird a sweet curious head tilt. Perched on a slender curved taupe clay branch with a tiny green leaf. A crescent moon made of buttercream clay overhead to the LEFT of its head, a few tiny hand-shaped star specks and 3 little floating tilted cream letter tiles V, O, W with dark brown letters. Seamless warm charcoal dark #282828 background with soft pool of light behind the owl. This is a close-up claymation portrait, owl fills 78 percent of the frame HEIGHT, eyes centered around x=64%, y=37%. Keep character distinct via soft light on its edge. No text except those individual tiles. No game UI, no monitor, no rectangle or plaque, no devices.
+
+vowelit-board.png
+
+Reference 2 shows the actual game board, use just its SQUARE 4 by 4 grid of letters. Stage it on the right of a charcoal grey #282828 tabletop, nearly overhead, slight playful rotation. The grid should fill 93% of the image height and about half the width, centered at x=65%, with EVERY tile fully in frame. No tray or phone. Exactly sixteen chunky rounded-square clay tiles in four precise rows of four. Large dark brown sans serif capital letters, one per tile. Please copy this layout EXACTLY:
+V O A S
+R W I T
+N E L D
+H U C K
+Exactly seven selected tiles are made of rich GOLDEN YELLOW clay (V O W E L I T), all nine other tiles cream, just like this diagram:
+🟨 🟨 ⬜ ⬜
+⬜ 🟨 🟨 🟨
+⬜ 🟨 🟨 ⬜
+⬜ ⬜ ⬜ ⬜
+A single thin ivory clay cord traces a winding path from V right to O, down to W, diagonally down-left to E, right to L, diagonally up-right to I, then right to T. Place connectors only in the gaps between selected tiles, NEVER obscure the dark letters. No other tile connections, no other text, no UI, no numbers. Emphasize exact positions, golden colors and letters over embellishment.
+
+Use case: precise-object-edit. Keep this exact handmade claymation image, 2:1 aspect, charcoal background, colors, 4x4 tile positions and ALL LETTERS exactly as is. One surgical change: REPLACE the two diagonal cream connector sticks with VERTICAL ones. The W to E connector must be short and straight down from the bottom center of W to the top center of E, in the same column. The L to I connector must be short and straight up from the top center of L to the bottom center of I, in the same column. Exactly SIX connections total, only horizontal and vertical, no diagonals: V—O, O down to W, W down to E, E—L, L up to I, I—T. The selected word is VOWELIT. Preserve the four existing horizontal/vertical connections. Keep ALL existing letters in their current places: VOAS / RWIT / NELD / HUCK, exactly the original image. No other changes.
+
+vowelit-owl-ears.png (edit of vowelit-owl.png)
+
+Use case: precise-object-edit. Edit the supplied wide claymation Vowelit owl illustration. Only change the silhouette at the top of the owl's head by adding TWO distinct pointed owl ears (great horned owl feather tufts). Sculpt them in the same dark warm charcoal clay as the head. Give each a wide integrated base, a gently upswept triangular tip with soft rounded edges, a subtle lighter taupe inset feather ridge, and warm golden rim light outlining it against the dark background. Place one above each eye on the outer sides, following the tilt of the head. Make them big enough to be immediately legible at thumbnail size but leave clear air above both tips and no overlap with the star, moon or V tile. Keep the owl cute and curious. Preserve the existing eye shapes, pupils, facial expression, beak, tilted pose, body, feet, twig, green leaf, crescent moon, all three gold stars, individual floating tiles V, O, W and the entire Gruvbox palette, lighting and handmade clay texture exactly as in the source. Preserve the same 2:1 wide crop, object scale and placement, with quiet empty space on the left. No additional objects, no new text.

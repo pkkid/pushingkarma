@@ -113,6 +113,15 @@ uv run ruff check pk        # Lint Python (config in pyproject.toml, line-length
 3. API testing: Use `/apidoc` route for interactive API documentation
 4. Logs: Development logs written to `_logs/` directory
 
+### Scratchpad and artifacts
+- Use the git-ignored `scratchpad/` at the repository root for temporary files, experiments,
+  verification screenshots, and unfinished mockups. Create it as needed in a new checkout.
+- Keep finalized mockups, original artwork, reusable assets, and their prompts in `artifacts/`.
+  Move finished work there from `scratchpad/` and use relative links so it remains portable.
+- Read [the art direction](artifacts/ARTSTYLE.md) before creating site artwork. Both directories
+  are excluded from deployment. Keep the optimized files the site loads in `public/static/`
+  or alongside the Vue component that imports them.
+
 ## Production Deployment
 - Docker: Containerized deployment with nginx, daphne (ASGI) and cron run by supervisord
 - Fabric: Automated deployment scripts in `fabfile.py`; requires local `.env` and `.env.production`

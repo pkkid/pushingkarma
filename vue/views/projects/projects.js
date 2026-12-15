@@ -7,6 +7,7 @@
 //   slug: Url of the project page (/projects/<slug>)
 //   name, repo, tagline: Display name, GitHub owner/repo and a one line description
 //   section: 'recent' or 'small' to list the project on the home page
+//   artwork: Illustration in public/static/img/projects with a full-size copy in banners/
 //   banner: Filename of the header image in public/static/img/backgrounds. Where it
 //     was taken is read from the image metadata (see list_backgrounds in main/api.py).
 //   bannerY: Vertical position of the banner image, 0 (top) to 100 (bottom), default 50
@@ -32,7 +33,7 @@ export const PROJECTS = [
     tagline:'A Conky desktop dashboard written in Lua with system, weather, media and AI usage widgets. The successor to PKMeter.',
     page:() => import('./pages/ConkyPkmeter.vue')},
   {slug:'dalica', name:'Dalica', repo:'pkkid/dalica', section:'recent',
-    banner:'brazil-2009-cave.jpg',
+    artwork:'dalica.webp',
     tagline:'A local-first photo manager written in Rust. A modern tribute to the classic Picasa workflow.',
     page:() => import('./pages/Dalica.vue')},
   {slug:'puzzle-a-day', name:'Puzzle a Day', repo:'pkkid/puzzle-a-day', section:'small',
@@ -41,7 +42,7 @@ export const PROJECTS = [
     tagline:'Solving the A Puzzle a Day calendar puzzle, from Algorithm X in Python to a Rust and WebAssembly solver.',
     page:() => import('./pages/PuzzleADay.vue')},
   {slug:'vowelit', name:'Vowelit', repo:'pkkid/vowelit', section:'recent', website:'https://vowelit.pkarma.com',
-    banner:'thailand-2026-water.jpg',
+    artwork:'vowelit.webp',
     tagline:'A word game for Android, iOS and the web. Find words on a letter grid solo, or challenge your friends.',
     page:() => import('./pages/Vowelit.vue')},
   {slug:'x11pygrid', name:'x11 PyGrid', repo:'pkkid/x11pygrid', install:'pip install x11pygrid',
@@ -52,7 +53,7 @@ export const PROJECTS = [
     banner:'skiing-2026-mtns.jpg',
     tagline:'My high contrast editor themes, available for VSCode, Zed and Sublime Text.'},
   {slug:'claude-aitools', name:'Claude AITools', repo:'pkkid/claude-aitools', section:'recent',
-    banner:'thailand-2026-mtntemple.jpg',
+    artwork:'claude-aitools.webp',
     tagline:'A Claude Code mod that adds a slim bar showing usage and cost, plus task checklists and branch cleanup.'},
   {slug:'django-searchquery', name:'Django Searchquery', repo:'pkkid/django-searchquery', section:'small',
     banner:'brazil-2009-mtns2.jpg',
@@ -76,7 +77,7 @@ export const PROJECTS = [
     page:() => import('./pages/DjangoDbbackup.vue')},
   {slug:'python-plexapi', name:'Python PlexAPI', repo:'pushingkarmaorg/python-plexapi', section:'recent', install:'pip install plexapi',
     contributors:5,
-    banner:'thailand-2026-temple.jpg', bannerY:15,
+    artwork:'python-plexapi.webp',
     tagline:'Python bindings for the Plex API. Navigate and manage your local or remote shared libraries.',
     page:() => import('./pages/PythonPlexapi.vue')},
   {slug:'pushingkarma', name:'PushingKarma', repo:'pkkid/pushingkarma',
@@ -85,9 +86,11 @@ export const PROJECTS = [
 ]
 
 // Banner Style
-// Background style for a project's banner image, or an empty style when the project
-// has no banner (the banner then shows the striped placeholder).
+// Illustrated projects have a wide painting. Other projects use a travel photo or the striped placeholder.
 export function bannerStyle(project) {
+  if (project.artwork) {
+    return {backgroundImage:`url(/static/img/projects/banners/${project.artwork})`}
+  }
   if (!project.banner) { return {} }
   return {
     backgroundImage: `url(/static/img/backgrounds/${project.banner})`,

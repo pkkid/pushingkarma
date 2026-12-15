@@ -21,4 +21,5 @@
 **/build
 **/coverage
 **/node_modules/
+/scratchpad/
 vue/assets/hljsthemes.css

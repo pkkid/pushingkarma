@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recent Projects · River studies</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-sans,system-ui)}
+main{max-width:1140px;margin:auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+button{font:inherit;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border,#aaa);border-radius:var(--radius,8px);padding:8px 12px;color:var(--foreground,#383431);background:var(--secondary,#f2f2ee)}
+button[aria-pressed=true]{background:var(--primary,#25525a);color:var(--primary-foreground,white);border-color:transparent}
+img{width:100%;display:block;height:auto}img[hidden]{display:none}
+.viewport{overflow:auto;border-radius:var(--radius,10px)}
+.viewport.zoom img{width:1140px}
+.size{margin-left:auto;font-size:12px}
+@media(max-width:540px){button{font-size:12px;padding:7px 9px}.size{margin-left:0}}
+</style></head><body><main>
+<nav aria-label="Compare project art"><button aria-pressed="true">Stillwater</button><button aria-pressed="false">Sunlit</button><button aria-pressed="false">Current clay</button><button class="size" aria-pressed="false">Actual size</button></nav>
+<div class="viewport"><img src="header.png" alt="The existing homepage river header">
+<img class="cards" src="stillwater-cards.png" alt="Stillwater. Album and melting watch, portable computer, task console and tufted owl by the misty Ping River">
+<img class="cards" hidden src="sunlit-cards.png" alt="Sunlit. Warm painted scenes from morning to moonrise">
+<img class="cards" hidden src="clay-cards.png" alt="Current clay illustrations"></div></main>
+<script>
+const options=document.querySelectorAll('button:not(.size)')
+const sets=document.querySelectorAll('.cards')
+options.forEach(function(button,i){
+ button.onclick=function(){
+  options.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  sets.forEach((s,j)=>s.hidden=i!==j)
+ }
+})
+const zoom=document.querySelector('.size')
+zoom.onclick=function(){
+ const actual=document.querySelector('.viewport').classList.toggle('zoom')
+ zoom.setAttribute('aria-pressed',actual)
+ zoom.textContent=actual?'Fit to width':'Actual size'
+}
+</script></body></html>
