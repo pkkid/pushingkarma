@@ -1,16 +1,19 @@
 <template>
   <div id='home' class='lightbg'>
     <!-- Splash -->
-    <div id='splash'>
-      <div class='bgimg'/>
-      <div class='mist'/>
+    <div id='splash' :class='{panoramic:usePanorama, exploring}'>
+      <Panorama v-if='usePanorama' v-model:exploring='exploring'/>
+      <template v-else>
+        <div class='bgimg'/>
+        <div class='mist'/>
+      </template>
       <div class='shade'/>
-      <div class='dust'>
+      <div v-if='!usePanorama' class='dust'>
         <span v-for='(mote, i) in motes' :key='i' class='mote' :style='mote.wrap'>
           <span :class='mote.cls' :style='mote.dot'/>
         </span>
       </div>
-      <div class='content'>
+      <div class='content' :aria-hidden='exploring'>
         <div class='intro'>
           <div class='kicker'>Boston based developer &amp; builder</div>
           <div class='name'>Michael <span>Shepanski</span></div>
@@ -18,7 +21,7 @@
             them even more, in case they make yours easier too. Some of them even work on the
             first try.</p>
         </div>
-        <img class='photo' src='/static/img/photo.jpg'>
+        <img class='photo' src='/static/img/photo.jpg' alt='Michael Shepanski' width='130' height='130'>
       </div>
     </div>
     <!-- Recent Projects -->
@@ -76,12 +79,16 @@
 </template>
 
 <script setup>
-  import {computed, onBeforeMount} from 'vue'
+  import {computed, onBeforeMount, ref} from 'vue'
+  import {Panorama} from './panorama'
   import {useProjects} from '@/composables'
   import {utils} from '@/utils'
   import {LANGUAGE_COLORS, ProjectIcon, bannerStyle} from '@/views/projects'
 
-  const motes = createMotes(15)                             // Dust particles floating over the splash image
+  // Set to false for the original landscape, mist and floating particles.
+  const usePanorama = true
+  const exploring = ref(false)
+  const motes = usePanorama ? [] : createMotes(15)
   const {projects} = useProjects()                          // Projects with their GitHub stats
   const recent = computed(() => sortByPushed(projects.value.filter(p => p.section == 'recent')))
   const small = computed(() => projects.value.filter(p => p.section == 'small'))
@@ -118,10 +125,27 @@
 <style>
   #home {
     #splash {
+      container-type: inline-size;
       height: 470px;
       overflow: hidden;
       position: relative;
 
+      &.panoramic {
+        background: #233843;
+        .shade, .content {
+          pointer-events: none;
+          transition: opacity .65s ease;
+        }
+        &.exploring .shade, &.exploring .content { opacity: 0; }
+        .shade {
+          background:
+            linear-gradient(90deg, #101d29a8, #15212e42 52%, transparent 85%),
+            linear-gradient(180deg, transparent 10%, #0c181e33 42%, #10191ec9);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .shade, .content { transition: none; }
+        }
+      }
       .bgimg, .mist, .shade, .dust {
         position: absolute;
         top: 0; left: 0; right: 0; bottom: 0;
@@ -209,6 +233,12 @@
         box-shadow: 0 20px 50px #0006;
         flex-shrink: 0;
         width: 130px;
+      }
+      @container (max-width: 680px) {
+        .content { flex-direction: column-reverse; justify-content: flex-start; align-items: flex-start; padding: 24px; gap: 20px; }
+        .photo { width: 80px; height: 80px; }
+        .intro .name { font-size: 30px; }
+        .intro p { font-size: 14px; margin-bottom: 0; }
       }
     }
 
@@ -345,6 +375,34 @@
         p { color:var(--lightbg-fg3); font-size:13px; line-height:1.5; margin:4px 0px 0px 0px; }
         .meta { font-family:var(--fontfamily-code); font-size:11.5px; margin-top:8px; }
       }
+    }
+  }
+
+  /* On phones the fixed 300px sidebar would cover most of the panorama.
+     Keep the same navigation links in a single row above this page. */
+  @media screen and (max-width: 800px) {
+    body.leftnav:has(#home > #splash) {
+      --navwidth: 0px;
+      #navigation {
+        position: relative;
+        height: 60px;
+        width: 100%;
+        #logo { width: 64px; height: 60px; }
+        #logo .logoimg { width: 44px; top: 14px; left: 12px; }
+        #logo .logotxt { display: none; }
+        .sitelinks {
+          flex-direction: row;
+          gap: clamp(12px, 4vw, 28px);
+          margin: 0 14px 0 70px;
+          align-items: center;
+          height: 60px;
+          overflow-x: auto;
+          font-size: clamp(10px, 2.8vw, 13px);
+          a:before { display: none; }
+        }
+      }
+      #footer { padding-left: 0; }
+      #footer .harbormap { top: 0; clip-path: none; }
     }
   }
 

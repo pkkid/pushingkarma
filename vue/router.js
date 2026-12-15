@@ -15,12 +15,9 @@ const router = createRouter({
     {path:'/apidoc', name:'apidoc', component: () => import('@/views/api/ApiDoc.vue')},
   ],
   scrollBehavior(to, from, savedPosition) {
-    if (to.hash) {
-      var top = document.getElementById(to.hash.substring(1)).offsetTop
-      return {top:top, left:0, behavior:'smooth'}
-    } else {
-      return {top:0, left:0, behavior:'smooth'}
-    }
+    // On a direct visit to /#splash, the homepage may still be mounting.
+    const target = to.hash && document.getElementById(to.hash.slice(1))
+    return {top:target?.offsetTop ?? 0, left:0, behavior:'smooth'}
   },
 })
 
